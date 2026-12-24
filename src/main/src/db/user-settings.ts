@@ -16,7 +16,7 @@ async function setUserSetting(v: T.SetUserSetting) {
 
 async function getAllUserSettings(v: T.GetAllUserSettings): T.ResGetAllUserSettings {
   logActivity(`getAllUserSettings for user:${v.userId}`)
-  return db.prepare(SQL.getAllUserSettingsSQL).all(v.userId.toString())
+  return db.prepare(SQL.getAllUserSettingsSQL).all(String(v.userId))
 }
 
 export { getUserSetting, setUserSetting, getAllUserSettings }

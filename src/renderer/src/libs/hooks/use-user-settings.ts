@@ -29,13 +29,16 @@ export function useUserSettings({ userId }: { userId?: string | Value }) {
 
   // Reload the ui with the new users settings.
   useEffect(() => {
+    if (!id) return
+
     const init = async () => {
       const settingsObj = await getAllUserSettings()
+
       await applyUserSettingsToApp(settingsObj)
       currentUserId.current = id
     }
 
-    init()
+    init().catch(console.error)
   }, [id])
 
   async function updateUserSettings(

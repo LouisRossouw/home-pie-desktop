@@ -30,10 +30,10 @@ export function TailNetStats() {
   const { health, nodes } = useMemo(() => {
     if (isPending || !data) return { health: undefined, nodes: [] }
 
-    const res = data[0]?.endpointsRes
+    const res = data[0]?.endpointsRes ?? []
     return {
       health: res[0]?.response?.data?.databaseConnectivity,
-      nodes: res[1]?.response?.data?.nodes
+      nodes: res[1]?.response?.data?.nodes ?? []
     }
   }, [data, isPending])
 
